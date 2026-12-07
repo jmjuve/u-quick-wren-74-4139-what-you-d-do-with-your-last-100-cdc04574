@@ -24,6 +24,8 @@ def validate(text):
     assert 1 <= len(text) <= MAX_CHARS, f"entry {len(text)} chars outside 1-{MAX_CHARS}"
     assert text == text.strip(), "entry must not have leading/trailing whitespace"
     assert "\n" not in text, "entry must be a single line"
+    assert len(text.encode("utf-8")) <= MAX_CHARS, "entry byte length exceeds gate"
+    assert "$100" in text, "entry must name the $100 spend"
     text.encode("utf-8")
     return True
 
